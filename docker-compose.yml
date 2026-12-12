@@ -1,0 +1,14 @@
+services:
+  airflow:
+    image: apache/airflow:2.10.3-python3.11
+    container_name: airflow_elt
+    command: standalone
+    ports:
+      - "127.0.0.1:8080:8080"   # accessible uniquement depuis ton Mac
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/dags
+      DUCKDB_PATH: /opt/airflow/project/data/warehouse/elt.duckdb
+      _PIP_ADDITIONAL_REQUIREMENTS: "duckdb dbt-duckdb"
+    volumes:
+      - ./:/opt/airflow/project

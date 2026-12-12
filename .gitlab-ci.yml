@@ -1,0 +1,32 @@
+stages:
+  - lint
+  - build
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  DUCKDB_PATH: "$CI_PROJECT_DIR/data/warehouse/elt.duckdb"
+
+default:
+  image: python:3.11-slim
+  cache:
+    paths:
+      - .cache/pip
+
+lint_python:
+  stage: lint
+  script:
+    - pip install -q ruff
+    - ruff check ingestion dags
+
+dbt_build:
+  stage: build
+  script:
+    - pip install -q -r requirements.txt
+    - python ingestion/ingest.py
+    - cd dbt_elt
+    - dbt build --profiles-dir .
+  artifacts:
+    when: always
+    paths:
+      - dbt_elt/target/run_results.json
+    expire_in: 1 week
