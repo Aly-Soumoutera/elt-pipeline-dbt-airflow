@@ -1,7 +1,7 @@
 """Ingestion : génère un jeu de commandes (si absent) et le charge dans DuckDB (schéma raw)."""
+import random
 from datetime import date, timedelta
 from pathlib import Path
-import random
 
 import duckdb
 import pandas as pd
