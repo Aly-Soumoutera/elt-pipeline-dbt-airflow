@@ -10,3 +10,5 @@ dbt_elt/target/
 dbt_elt/logs/
 dbt_elt/dbt_packages/
 dbt_elt/.user.yml
+*.duckdb
+*.duckdb.wal

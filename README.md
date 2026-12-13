@@ -3,6 +3,16 @@
 Pipeline de données de bout en bout : ingestion en Python, transformations
 et tests de qualité avec dbt, orchestration avec Airflow, CI sur GitLab.
 
+## Contexte
+Ce projet reproduit, sur des **données synthétiques**, une architecture ELT
+mise en œuvre en environnement bancaire : migration de procédures stockées
+vers dbt, tests de qualité automatisés et orchestration Airflow. Les données
+et le code d'origine étant confidentiels, aucun élément client n'est utilisé ici.
+
+- Refactoring avant/après : [docs/refactoring.md](docs/refactoring.md)
+- Décisions d'architecture : [docs/decisions.md](docs/decisions.md)
+- Environnements dbt : `dev` (par défaut) et `prod` (`make dbt-dev`, `make dbt-prod`)
+
 ## Architecture
 
 ```
