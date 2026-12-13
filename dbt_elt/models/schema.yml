@@ -11,7 +11,8 @@ models:
       - name: status
         data_tests:
           - accepted_values:
-              values: ["completed", "cancelled", "refunded"]
+              arguments:
+                values: ["completed", "cancelled", "refunded"]
 
   - name: fct_daily_revenue
     description: "CA quotidien des commandes finalisées"

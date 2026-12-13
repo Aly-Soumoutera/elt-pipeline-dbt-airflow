@@ -36,7 +36,9 @@ cd dbt_elt && dbt build --profiles-dir .
 
 ### Option 2 : avec Airflow (Docker)
 ```bash
+docker compose build      # première fois seulement
 docker compose up -d
+# attendre 2 à 4 minutes que le webserver démarre
 docker exec airflow_elt cat /opt/airflow/standalone_admin_password.txt
 ```
 Ouvre http://localhost:8080 (utilisateur `admin`), active le DAG `elt_pipeline` et lance-le.
@@ -47,9 +49,12 @@ Ouvre http://localhost:8080 (utilisateur `admin`), active le DAG `elt_pipeline` 
 - La CI GitLab lance `ruff` puis `dbt build` à chaque push.
 
 ## Résultats
-- Lignes traitées : [X]
-- Durée du pipeline complet : [X] secondes
-- Tests dbt passés : [X] / [X]
+
+![DAG Airflow](docs/dag_graph.png)
+
+- Lignes traitées : 5 000 commandes ingérées dans DuckDB
+- Durée du pipeline complet : environ 22 secondes (dont 1,5 s de transformations dbt)
+- Tests dbt passés : 8 / 8 (2 modèles construits, 0 erreur)
 
 ## Auteur
 Aly Soumoutera, Data Engineer · [LinkedIn](https://www.linkedin.com/in/aly-soumoutera-b11638252)
